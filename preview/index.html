@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Neehal Tumma</title>
+  <meta name="author" content="Neehal Tumma">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Neehal Tumma — PhD student at MIT CSAIL and researcher at Liquid AI working on test-time learning, continual learning, and efficient sequence modeling.">
+  <link rel="canonical" href="https://ntumm120.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Neehal Tumma">
+  <meta property="og:description" content="PhD student at MIT CSAIL and researcher at Liquid AI working on test-time learning and efficient sequence modeling.">
+  <meta property="og:url" content="https://ntumm120.github.io/">
+  <meta property="og:image" content="https://ntumm120.github.io/images/prof_pic.jpg">
+  <script>try{var t=localStorage.getItem('parattt-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../site.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Neehal Tumma",
+    "url": "https://ntumm120.github.io/",
+    "jobTitle": "PhD Student",
+    "affiliation": [
+      { "@type": "Organization", "name": "MIT CSAIL" },
+      { "@type": "Organization", "name": "Liquid AI" }
+    ],
+    "sameAs": [
+      "https://scholar.google.com/citations?hl=en&user=QzU05TwAAAAJ&view_op=list_works&sortby=pubdate",
+      "https://x.com/ntumm120",
+      "https://github.com/ntumm120",
+      "https://www.linkedin.com/in/neehal-tumma-82a2141a8/"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a class="site-brand" href="./">Neehal Tumma</a>
+      <nav class="site-nav-links" aria-label="Site navigation">
+        <a class="active" href="./">About</a>
+        <a href="blog/">Blog</a>
+        <a href="#publications">Publications</a>
+        <a class="nav-hide-sm" href="#news">News</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero / Bio -->
+    <section class="hero" aria-label="About Neehal Tumma">
+      <div class="hero-main">
+        <h1>Neehal Tumma</h1>
+        <p class="hero-role">PhD Student at MIT CSAIL &middot; Researcher at Liquid AI</p>
+
+        <div class="hero-bio">
+          <p>
+            Hi, I'm Neehal! I am a second-year PhD student at <a href="https://www.csail.mit.edu/">MIT CSAIL</a>, advised by <a href="https://danielarus.csail.mit.edu/">Prof. Daniela Rus</a>. I also work at <a href="https://www.liquid.ai/">Liquid AI</a> on scaling efficient foundation models.
+          </p>
+          <p>
+            My research focuses on <strong>test-time learning</strong> for language models. I study how models can acquire new knowledge and develop new capabilities from experience after deployment, with the goal of building models that <em>learn continually</em> while keeping memory use and the cost of each update bounded.
+          </p>
+          <p>
+            Two beliefs guide my work. First, we can make test-time learning more efficient and effective by teaching models to update their internal memory directly in a forward pass—avoiding both the information loss of summarizing experience in text and the cost of running gradient descent at test time. Second, a better learning mechanism alone is insufficient for continual learning: we need to <em>train models to be continual learners</em>, designing data, objectives, and evaluations that require models to retain what they learn, revise it as new evidence arrives, and apply it to new problems.
+          </p>
+          <p class="muted-note">
+            I graduated from <a href="https://www.harvard.edu/">Harvard</a> in 2024 with an SM in Computer Science and an AB in Mathematics and Computer Science, where I worked with <a href="https://www.csail.mit.edu/person/nir-shavit">Prof. Nir Shavit</a> and <a href="https://finale.seas.harvard.edu/">Prof. Finale Doshi-Velez</a>. I'm always happy to connect with researchers interested in collaborating or MIT undergrads interested in UROPs.
+          </p>
+        </div>
+
+        <div class="social-row">
+          <a class="pill-link" href="mailto:ntumma@mit.edu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Email
+          </a>
+          <a class="pill-link" href="https://scholar.google.com/citations?hl=en&user=QzU05TwAAAAJ&view_op=list_works&sortby=pubdate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Scholar
+          </a>
+          <a class="pill-link" href="https://github.com/ntumm120">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5z"/></svg>
+            GitHub
+          </a>
+          <a class="pill-link" href="https://x.com/ntumm120">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X / Twitter
+          </a>
+          <a class="pill-link" href="https://www.linkedin.com/in/neehal-tumma-82a2141a8/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <aside class="portrait-col">
+        <a class="portrait-frame" href="../images/prof_pic.jpg">
+          <img src="../images/prof_pic.jpg" alt="Neehal Tumma">
+        </a>
+        <div class="portrait-caption">ntumma [at] mit [dot] edu</div>
+      </aside>
+    </section>
+
+    <!-- Latest Writing -->
+    <section class="section" id="writing">
+      <div class="section-head">
+        <h2>Latest Posts</h2>
+        <span class="section-meta"><a href="blog/">All posts &rarr;</a></span>
+      </div>
+      <div class="post-grid">
+        <a class="post-card" href="../blog/parattt/">
+          <div>
+            <div class="post-card-kicker">
+              <span>Dec 2026</span>
+              <span>Interactive Post</span>
+            </div>
+            <h3 class="post-card-title">ParaTTT: Parallelizing Test-Time Training Layers with Deep Memories</h3>
+            <p class="post-card-desc">Making nonlinear MLP fast-weight memories fast and parallel by iterating on inner-loop gradients with chunkwise-parallel linear-memory kernels.</p>
+          </div>
+          <div class="post-card-foot">Read post &rarr;</div>
+        </a>
+        <a class="post-card" href="https://phnazari.github.io/blog/2026/lores/">
+          <div>
+            <div class="post-card-kicker">
+              <span>Oct 2026</span>
+              <span>w/ Philipp Nazari &#8599;</span>
+            </div>
+            <h3 class="post-card-title">Quantizing Recurrent Language Models Is Easier Than You Think</h3>
+            <p class="post-card-desc">Why decayed recurrent models avoid severe residual outliers, and how LoReS enables robust 8-bit recurrent state quantization in vLLM.</p>
+          </div>
+          <div class="post-card-foot">Read post &#8599;</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Recent News -->
+    <section class="section" id="news">
+      <div class="section-head">
+        <h2>News</h2>
+      </div>
+      <ul class="news-list">
+        <li class="news-item">
+          <span class="news-date">Dec 2026</span>
+          <span class="news-text">Released our interactive <a href="../blog/parattt/">ParaTTT blog post</a> and upstream Flash Linear Attention implementation.</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Nov 2026</span>
+          <span class="news-text"><a href="https://arxiv.org/abs/2610.38255">ParaTTT</a> preprint released!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Oct 2026</span>
+          <span class="news-text">Two quantization preprints released: <a href="https://arxiv.org/abs/2610.39418">LinQuant</a> and <a href="https://arxiv.org/abs/2611.01864">Quantizing Recurrent Language Models Is Easier Than You Think</a>.</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">May 2026</span>
+          <span class="news-text"><a href="https://arxiv.org/abs/2604.21100">Preconditioned DeltaNet</a> accepted at ICML 2026!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Dec 2025</span>
+          <span class="news-text"><a href="https://arxiv.org/pdf/2511.23404">LFM2</a> technical report released.</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Sep 2025</span>
+          <span class="news-text">Started my PhD at <a href="https://www.eecs.mit.edu/">MIT EECS</a>, researching efficient architectures and test-time learning.</span>
+        </li>
+      </ul>
+      <details class="news-more">
+        <summary>Earlier news (2024&ndash;2025)</summary>
+        <ul class="news-list">
+          <li class="news-item">
+            <span class="news-date">Jun 2025</span>
+            <span class="news-text"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0893608025005684">Connectomics</a> paper published in <em>Neural Networks</em>.</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">May 2025</span>
+            <span class="news-text"><a href="https://arxiv.org/pdf/2504.19561">Effective State-Size</a> accepted at ICML 2025!</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">May 2024</span>
+            <span class="news-text">Graduated from <a href="https://www.harvard.edu/">Harvard</a> with an AB/SM in Computer Science and Mathematics.</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">Mar 2024</span>
+            <span class="news-text">Joined <a href="https://www.liquid.ai/">Liquid AI</a> to work on pretraining edge-aware foundation models.</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">Jan 2024</span>
+            <span class="news-text"><a href="https://arxiv.org/pdf/2310.03915.pdf">Low-Rank and Sparse Recurrences</a> accepted at ICLR 2024 as a Spotlight!</span>
+          </li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Publications -->
+    <section class="section" id="publications">
+      <div class="section-head">
+        <h2>Publications</h2>
+        <span class="section-meta">* Equal contribution</span>
+      </div>
+
+      <div class="pub-list">
+        <article class="pub-item" id="parattt">
+          <div class="pub-thumb">
+            <img src="../images/parattt.png" alt="ParaTTT overview diagram" loading="lazy">
+          </div>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2610.38255">ParaTTT: Parallelizing Test-Time Training Layers with Deep Memories</a></h3>
+            <p class="pub-authors">Noel Loo*, <strong>Neehal Tumma*</strong>, T. Konstantin Rusch, Mathias Lechner, Alexander Amini, Daniela Rus</p>
+            <div class="pub-meta">
+              <span class="badge badge-preprint">Preprint 2026</span>
+              <span class="pub-links">
+                <a class="pub-link primary" href="../blog/parattt/">Blog</a>
+                <a class="pub-link" href="https://arxiv.org/abs/2610.38255">Paper</a>
+                <a class="pub-link" href="https://github.com/ntumm120/paraTTT">Code</a>
+              </span>
+            </div>
+            <p class="pub-summary">We introduce ParaTTT, an algorithm for parallelizing test-time training layers with deep nonlinear memories through iterative refinement of inner-loop gradients. The exact online recurrence is a fixed point of the iteration; with two refinement steps, ParaTTT trains 7.3&times; faster than TTT-MLP at 340M scale while improving recall over linear recurrent models.</p>
+          </div>
+        </article>
+
+        <article class="pub-item" id="recurrent-quantization">
+          <div class="pub-thumb">
+            <img src="../images/lores.png" alt="LoReS recurrent state quantization" loading="lazy">
+          </div>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2611.01864">Quantizing Recurrent Language Models Is Easier Than You Think</a></h3>
+            <p class="pub-authors">Philipp Nazari*, <strong>Neehal Tumma*</strong>, Daniela Rus, T. Konstantin Rusch</p>
+            <div class="pub-meta">
+              <span class="badge badge-preprint">Preprint 2026</span>
+              <span class="pub-links">
+                <a class="pub-link primary" href="https://phnazari.github.io/blog/2026/lores/">Blog &#8599;</a>
+                <a class="pub-link" href="https://arxiv.org/abs/2611.01864">Paper</a>
+                <a class="pub-link" href="https://github.com/camail-official/LoReS">Code</a>
+                <a class="pub-link" href="https://x.com/philna00/status/2123478487658811826">Tweet</a>
+              </span>
+            </div>
+            <p class="pub-summary">We show that decayed recurrent models develop weaker residual outliers than softmax Transformers, making their weights and activations easier to quantize. For the recurrent state, we introduce LoReS—combining scale grouping, decay-based mixed precision, and stochastic rounding—for robust 8-bit state quantization and faster decoding in vLLM.</p>
+          </div>
+        </article>
+
+        <article class="pub-item" id="linquant">
+          <div class="pub-thumb">
+            <img src="../images/linquant.png" alt="LinQuant functional invariances" loading="lazy">
+          </div>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2610.39418">LinQuant: Functional Invariances for Low-Precision Linear Recurrences</a></h3>
+            <p class="pub-authors"><strong>Neehal Tumma*</strong>, Philipp Nazari*, Rohan Cherukuri, Daniela Rus, T. Konstantin Rusch</p>
+            <div class="pub-meta">
+              <span class="badge badge-preprint">Preprint 2026</span>
+              <span class="pub-links">
+                <a class="pub-link" href="https://arxiv.org/abs/2610.39418">Paper</a>
+                <a class="pub-link" href="https://github.com/ntumm120/LinQuant">Code</a>
+                <a class="pub-link" href="https://x.com/ntumm120/status/2118400198539927994">Tweet</a>
+              </span>
+            </div>
+            <p class="pub-summary">We identify seven functional invariances that preserve the full-precision computation of linear recurrences while making their operands easier to quantize. LinQuant uses these transformations to improve low-precision prefill across recurrent architectures, improving perplexity at matched latency on Mamba-2 and Nemotron-H.</p>
+          </div>
+        </article>
+
+        <article class="pub-item" id="pdn">
+          <div class="pub-thumb">
+            <img src="../images/preconditioned_deltanet.png" alt="Preconditioned DeltaNet" loading="lazy">
+          </div>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://arxiv.org/abs/2604.21100">Preconditioned DeltaNet: Curvature-aware Sequence Modeling for Linear Recurrences</a></h3>
+            <p class="pub-authors"><strong>Neehal Tumma*</strong>, Noel Loo*, Daniela Rus</p>
+            <div class="pub-meta">
+              <span class="badge badge-venue">ICML 2026</span>
+              <span class="pub-links">
+                <a class="pub-link" href="https://arxiv.org/abs/2604.21100">Paper</a>
+                <a class="pub-link" href="https://github.com/ntumm120/preconditioned-deltanet">Code</a>
+                <a class="pub-link" href="https://x.com/ntumm120/status/2048839632675033567">Tweet</a>
+              </span>
+            </div>
+            <p class="pub-summary">We show that with least-squares preconditioning, DeltaNet and linear attention reduce to the same recurrence. Using this insight, we introduce preconditioned variants of DeltaNet (PDN), Gated DeltaNet (PGDN), and Kimi Delta Attention (PKDA), demonstrating gains across synthetic recall benchmarks and language modeling at 340M and 1B scale.</p>
+          </div>
+        </article>
+
+        <article class="pub-item" id="lfm2">
+          <div class="pub-thumb">
+            <img src="../images/lfm2.png" alt="LFM2 Technical Report" loading="lazy">
+          </div>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://arxiv.org/pdf/2511.23404">LFM2 Technical Report</a></h3>
+            <p class="pub-authors">Liquid AI Team</p>
+            <div class="pub-meta">
+              <span class="badge badge-preprint">arXiv 2025</span>
+              <span class="pub-links">
+                <a class="pub-link" href="https://arxiv.org/pdf/2511.23404">Paper</a>
+                <a class="pub-link" href="https://x.com/liquidai/status/1995493302993358949">Tweet</a>
+              </span>
+            </div>
+            <p class="pub-summary">We introduce LFM2, a family of compact foundation models (350M&ndash;8.3B parameters) optimized for edge deployment. Using hardware-in-the-loop architecture search, LFM2 achieves up to 2&times; faster prefill and decode on CPUs compared to similarly sized models, with extensions to vision-language, speech, and retrieval.</p>
+          </div>
+        </article>
+
+        <article class="pub-item" id="ess">
+          <div class="pub-thumb">
+            <img src="../images/ess.png" alt="Effective State-Size" loading="lazy">
+          </div>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://arxiv.org/pdf/2504.19561">Quantifying Memory Utilization with Effective State-Size</a></h3>
+            <p class="pub-authors">Rom N. Parnichkun*, <strong>Neehal Tumma*</strong>, Armin W. Thomas, Alessandro Moro, Qi An, Taiji Suzuki, Atsushi Yamashita, Michael Poli, Stefano Massaroli</p>
+            <div class="pub-meta">
+              <span class="badge badge-venue">ICML 2025</span>
+              <span class="pub-links">
+                <a class="pub-link" href="https://arxiv.org/pdf/2504.19561">Paper</a>
+                <a class="pub-link" href="https://x.com/romu_nishi/status/1920853034357453108">Tweet</a>
+              </span>
+            </div>
+            <p class="pub-summary">We introduce effective state-size (ESS), a principled metric grounded in signal processing and control theory for quantifying how sequence models utilize memory. ESS provides interpretable insights into memory dynamics across attention, convolutions, and recurrent architectures, enabling improved initialization, regularization, and distillation.</p>
+          </div>
+        </article>
+
+        <article class="pub-item" id="connectomics">
+          <div class="pub-thumb">
+            <img src="../images/connectomics.png" alt="Connectomics analysis of mouse visual cortex" loading="lazy">
+          </div>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0893608025005684">A connectomics-driven analysis reveals novel characterization of border regions in mouse visual cortex</a></h3>
+            <p class="pub-authors"><strong>Neehal Tumma*</strong>, Linghao Kong*, Shashata Sawmya, Tony Tong Wang, Nir Shavit</p>
+            <div class="pub-meta">
+              <span class="badge badge-venue">Neural Networks 2025</span>
+              <span class="pub-links">
+                <a class="pub-link" href="https://www.sciencedirect.com/science/article/abs/pii/S0893608025005684">Paper</a>
+              </span>
+            </div>
+            <p class="pub-summary">We propose a statistical sliding-window framework for analyzing neural connectivity in large-scale connectomics datasets using both the connectivity graph and functional activations. Applied to the MICrONS dataset, we find that the V1&ndash;RL border region exhibits greater synaptic connectivity and more synchronous activity, acting as a bridge between visual areas.</p>
+          </div>
+        </article>
+
+        <article class="pub-item" id="lowrank">
+          <div class="pub-thumb">
+            <img src="../images/lowrank.png" alt="Low-Rank and Sparse Recurrent Connectivity" loading="lazy">
+          </div>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://arxiv.org/pdf/2310.03915.pdf">Leveraging Low-Rank and Sparse Recurrent Connectivity for Robust Closed-Loop Control</a></h3>
+            <p class="pub-authors"><strong>Neehal Tumma</strong>, Mathias Lechner, Noel Loo, Ramin Hasani, Daniela Rus</p>
+            <div class="pub-meta">
+              <span class="badge badge-venue">ICLR 2024</span>
+              <span class="badge badge-spotlight">Spotlight &middot; Top 5%</span>
+              <span class="pub-links">
+                <a class="pub-link" href="https://arxiv.org/pdf/2310.03915.pdf">Paper</a>
+                <a class="pub-link" href="https://x.com/ramin_m_h/status/1750595741041525236">Tweet</a>
+              </span>
+            </div>
+            <p class="pub-summary">We explore how the recurrent connectivity of RNNs, parameterized by rank and sparsity, influences robustness in closed-loop control. We show that low-rank, sparse connectivity induces desirable network dynamics, enabling closed-form continuous-time networks (CfCs) with fewer parameters to outperform their full-rank counterparts under distribution shift.</p>
+          </div>
+        </article>
+
+        <article class="pub-item" id="lintm">
+          <div class="pub-thumb">
+            <img src="../images/lintm.png" alt="Label-Indexed Neural Topic Model" loading="lazy">
+          </div>
+          <div class="pub-body">
+            <h3 class="pub-title"><a href="https://aclanthology.org/2022.spnlp-1.5.pdf">A Joint Learning Approach for Semi-supervised Neural Topic Modeling</a></h3>
+            <p class="pub-authors">Jeffrey Chiu*, Rajat Mittal*, <strong>Neehal Tumma*</strong>, Abhishek Sharma, Finale Doshi-Velez</p>
+            <div class="pub-meta">
+              <span class="badge badge-venue">ACL SPNLP 2022</span>
+              <span class="pub-links">
+                <a class="pub-link" href="https://aclanthology.org/2022.spnlp-1.5.pdf">Paper</a>
+              </span>
+            </div>
+            <p class="pub-summary">We introduce the Label-Indexed Neural Topic Model (LI-NTM), the first effective upstream semi-supervised neural topic model. LI-NTM outperforms existing neural topic models in document reconstruction, with the strongest gains in low-labeled-data regimes.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 Neehal Tumma</span>
+      <span>MIT CSAIL &middot; Liquid AI</span>
+    </footer>
+  </main>
+
+  <script>
+  (() => {
+    const root = document.documentElement;
+    const btn = document.getElementById('theme-toggle');
+    const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    const isDark = () => root.getAttribute('data-theme') === 'dark';
+    const sync = () => {
+      if (!btn) return;
+      const d = isDark();
+      btn.innerHTML = d ? sun : moon;
+      btn.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.title = d ? 'Switch to light theme' : 'Switch to dark theme';
+    };
+    sync();
+    if (btn) btn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      if (next === 'dark') root.setAttribute('data-theme', 'dark');
+      else root.removeAttribute('data-theme');
+      try { localStorage.setItem('parattt-theme', next); } catch (e) {}
+      sync();
+    });
+  })();
+  </script>
+</body>
+</html>

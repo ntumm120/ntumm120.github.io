@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Blog — Neehal Tumma</title>
+  <meta name="author" content="Neehal Tumma">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Research notes and interactive companions to papers by Neehal Tumma on test-time learning, continual learning, and efficient sequence modeling.">
+  <link rel="canonical" href="https://ntumm120.github.io/blog/">
+  <script>try{var t=localStorage.getItem('parattt-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../../site.css">
+</head>
+
+<body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a class="site-brand" href="../">Neehal Tumma</a>
+      <nav class="site-nav-links" aria-label="Site navigation">
+        <a href="../">About</a>
+        <a class="active" href="./">Blog</a>
+        <a href="../#publications">Publications</a>
+        <a class="nav-hide-sm" href="../#news">News</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <header class="page-header">
+      <h1>Blog</h1>
+      <p>Research essays and interactive companions to papers on test-time learning, continual learning, and efficient sequence modeling.</p>
+    </header>
+
+    <section class="blog-list" aria-label="Blog posts">
+      <article class="blog-row">
+        <div class="blog-row-date">Dec 2026</div>
+        <div>
+          <h2 class="blog-row-title"><a href="../../blog/parattt/">ParaTTT: Parallelizing Test-Time Training Layers with Deep Memories</a></h2>
+          <p class="blog-row-coauthors">with Noel Loo, T. Konstantin Rusch, Mathias Lechner, Alexander Amini, and Daniela Rus</p>
+          <p class="blog-row-desc">An interactive companion to the ParaTTT paper: how iterative refinement over inner-loop gradients parallelizes arbitrarily deep MLP test-time training memories using chunkwise-parallel linear-memory kernels—achieving 38&times; faster inner-loop evaluation at matched error and 7.3&times; faster 340M training than TTT-MLP.</p>
+          <div class="pub-links">
+            <a class="pub-link primary" href="../../blog/parattt/">Read post &rarr;</a>
+            <a class="pub-link" href="https://arxiv.org/abs/2610.38255">Paper</a>
+            <a class="pub-link" href="https://github.com/ntumm120/paraTTT">Code</a>
+            <a class="pub-link" href="https://github.com/fla-org/flash-linear-attention/pull/2157">FLA PR</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-row">
+        <div class="blog-row-date">Oct 2026</div>
+        <div>
+          <h2 class="blog-row-title"><a href="https://phnazari.github.io/blog/2026/lores/">Quantizing Recurrent Language Models Is Easier Than You Think &#8599;</a></h2>
+          <p class="blog-row-coauthors">with Philipp Nazari, Daniela Rus, and T. Konstantin Rusch &middot; hosted on phnazari.github.io</p>
+          <p class="blog-row-desc">Why decayed recurrent language models develop weaker residual outliers than softmax Transformers, and how LoReS combines scale grouping, decay-based mixed precision, and stochastic rounding for robust 8-bit state quantization and faster decoding in vLLM.</p>
+          <div class="pub-links">
+            <a class="pub-link primary" href="https://phnazari.github.io/blog/2026/lores/">Read post &#8599;</a>
+            <a class="pub-link" href="https://arxiv.org/abs/2611.01864">Paper</a>
+            <a class="pub-link" href="https://github.com/camail-official/LoReS">Code</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 Neehal Tumma</span>
+      <a href="../">&larr; Back to About</a>
+    </footer>
+  </main>
+
+  <script>
+  (() => {
+    const root = document.documentElement;
+    const btn = document.getElementById('theme-toggle');
+    const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    const isDark = () => root.getAttribute('data-theme') === 'dark';
+    const sync = () => {
+      if (!btn) return;
+      const d = isDark();
+      btn.innerHTML = d ? sun : moon;
+      btn.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.title = d ? 'Switch to light theme' : 'Switch to dark theme';
+    };
+    sync();
+    if (btn) btn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      if (next === 'dark') root.setAttribute('data-theme', 'dark');
+      else root.removeAttribute('data-theme');
+      try { localStorage.setItem('parattt-theme', next); } catch (e) {}
+      sync();
+    });
+  })();
+  </script>
+</body>
+</html>
