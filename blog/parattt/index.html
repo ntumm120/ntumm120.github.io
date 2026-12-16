@@ -631,6 +631,30 @@ tr.ours td:first-child { font-weight: 600; color: var(--ink); }
 .algo-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
 .algo-chips button { padding: 0.24rem 0.6rem; font-size: 0.8rem; font-weight: 400; background: transparent; }
 .algo-chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 500; }
+/* Shared transport controls for the six interactive figures. */
+.controls button.playback, .algo-chips button.playback {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex: none;
+  gap: 0.4rem;
+  width: 5.8rem;
+  min-height: 2.25rem;
+  padding: 0.42rem 0.65rem;
+  background: var(--link);
+  color: var(--bg);
+  border: 1px solid var(--link);
+  border-radius: 7px;
+  font: 600 0.88rem/1.25 var(--sans);
+}
+.playback svg { flex: none; width: 1.05rem; height: 1.05rem; fill: currentColor; }
+button.playback:hover { background: color-mix(in srgb, var(--link) 84%, var(--ink)); }
+button.playback:active { background: color-mix(in srgb, var(--link) 72%, var(--ink)); }
+#algo-chips { align-items: center; }
+@media (pointer: coarse) {
+  .controls button.playback, #fig-algo .algo-chips button.playback { min-height: 2.75rem; }
+}
+@media (max-width: 25rem) { .controls { column-gap: 0.7rem; } }
 .algo-svg text { font-size: 12.5px; }
 .algo-svg .blk { cursor: pointer; }
 .viz svg.algo-svg { max-width: 18.5rem; margin-inline: auto; }
@@ -1460,6 +1484,22 @@ if (typeof module !== 'undefined') module.exports = Sim;
   const strip = t => t.includes('.') ? t.replace(/0+$/, '').replace(/\.$/, '') : t;
   const pct = x => { const v = parseFloat((100 * x).toPrecision(10)); if (!(v > 0)) return '0%'; if (v >= 10) return v.toFixed(0) + '%'; if (v >= 1) return strip(v.toFixed(1)) + '%'; if (v >= 0.0001) return strip(v.toFixed(v >= 0.1 ? 2 : v >= 0.01 ? 3 : v >= 0.001 ? 4 : 5)) + '%'; const [m, e] = v.toExponential(0).split('e-'); return `${m}·10⁻${[...e].map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')}%`; };
 
+  // Keep the visible action and its icon in sync for autoplay, manual controls and scrubbing.
+  function playbackControl(root, stepOnly = false) {
+    const play = H('button', { type: 'button', class: 'playback', 'aria-controls': root.id });
+    const icon = S('svg', { viewBox: '0 0 20 20', 'aria-hidden': 'true', focusable: 'false' }, play);
+    const path = S('path', {}, icon);
+    const label = H('span');
+    play.append(label);
+    function setPlaying(active) {
+      label.textContent = stepOnly ? 'Step' : active ? 'Pause' : 'Play';
+      path.setAttribute('d', stepOnly ? 'M3 3L13 10L3 17Z M14 3H17V17H14Z' :
+        active ? 'M4 3H8.5V17H4Z M11.5 3H16V17H11.5Z' : 'M4 2L18 10L4 18Z');
+    }
+    setPlaying(false);
+    return { play, setPlaying };
+  }
+
   // ---- tooltip ----
   const tip = H('div', { class: 'tip', hidden: '' }); document.body.appendChild(tip);
   const showTip = (ev, kids) => { tip.replaceChildren(...kids); tip.hidden = false; const r = tip.getBoundingClientRect(); let x = ev.clientX + 14, y = ev.clientY + 14; if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14; tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px'; };
@@ -1587,12 +1627,12 @@ if (typeof module !== 'undefined') module.exports = Sim;
       if (t) stepArrow(g, x, gap, Y0 + h / 2, t);
       draw(S('g', { transform: `translate(${x},${Y0})` }, g), t, w, h); return g;
     });
-    const play = H('button', { type: 'button', text: 'Play' }), range = H('input', { type: 'range', id: id + '-t', min: 0, max: T, step: 1, value: 0 }), out = H('output', { for: id + '-t' });
+    const { play, setPlaying } = playbackControl(root), range = H('input', { type: 'range', id: id + '-t', min: 0, max: T, step: 1, value: 0 }), out = H('output', { for: id + '-t' });
     root.append(H('div', { class: 'controls' }, [play, H('label', {}, ['token', range, out])]), H('div', { class: 'scrollx' }, [svg]));
     let t = 0, playing = false, hold = 0;
     const set = v => { t = v; range.value = v; out.textContent = v ? `${v} of ${T}` : 'start'; frames.forEach((g, i) => g.classList.toggle('on', i <= v)); };
-    const stop = () => { playing = false; play.textContent = 'Play'; clearInterval(window.__seqTimers[id]); };
-    const start = () => { playing = true; play.textContent = 'Pause'; clearInterval(window.__seqTimers[id]); window.__seqTimers[id] = setInterval(() => { if (!document.body.contains(root)) return clearInterval(window.__seqTimers[id]); if (document.body.classList.contains('editing')) return; if (t === T && hold++ < 3) return; hold = 0; set(t === T ? 0 : t + 1); }, 850); };
+    const stop = () => { playing = false; setPlaying(false); clearInterval(window.__seqTimers[id]); };
+    const start = () => { if (t === T) { hold = 0; set(0); } playing = true; setPlaying(true); clearInterval(window.__seqTimers[id]); window.__seqTimers[id] = setInterval(() => { if (!document.body.contains(root)) return clearInterval(window.__seqTimers[id]); if (document.body.classList.contains('editing')) return; if (t === T && hold++ < 3) return; hold = 0; set(t === T ? 0 : t + 1); }, 850); };
     play.addEventListener('click', () => playing ? stop() : start()); range.addEventListener('input', () => { stop(); set(+range.value); });
     set(reduced ? T : 0); if (!reduced) whenVisible(root, start);
   }
@@ -1699,7 +1739,7 @@ if (typeof module !== 'undefined') module.exports = Sim;
     // Fraction of the initial parameter error removed at each token.
     const bars = Array.from({ length: T }, (_, k) => { const x = xOf(k + 1); S('rect', { x, y: YB + hh + 8, width: w, height: 5, rx: 2.5, fill: 'var(--grid)' }, live); return S('rect', { class: 'bar', x, y: YB + hh + 8, width: 0, height: 5, rx: 2.5 }, live); });
     for (let t = 0; t <= T; t++) S('text', { x: xOf(t) + w / 2, y: YB + hh + 44, 'text-anchor': 'middle', class: (t ? 'lab' : 'strong') + ' flab' }, svg).textContent = t ? `token ${t}` : 'start';
-    const play = H('button', { type: 'button', text: 'Play' }), range = H('input', { type: 'range', id: id + '-t', min: 0, max: T, step: 1, value: 0 }), out = H('output', { for: id + '-t' });
+    const { play, setPlaying } = playbackControl(root), range = H('input', { type: 'range', id: id + '-t', min: 0, max: T, step: 1, value: 0 }), out = H('output', { for: id + '-t' });
     root.append(H('div', { class: 'controls' }, [play, H('label', {}, ['step', range, out])]), H('div', { class: 'scrollx' }, [svg]));
     let i = 0, playing = false, hold = 0, shown = -1;
     const set = v => {
@@ -1710,8 +1750,8 @@ if (typeof module !== 'undefined') module.exports = Sim;
       stA.textContent = v < T ? (v ? `step ${v} of ${T}` : 'not started') : `✓ done after ${T} steps`; stA.classList.toggle('done', v >= T);
       stB.textContent = `round ${n} of ${lastRound} · ${toy.errorLabel(n)} relative error`; stB.classList.toggle('good', done);
     };
-    const stop = () => { playing = false; play.textContent = 'Play'; clearInterval(window.__seqTimers[id]); };
-    const start = () => { playing = true; play.textContent = 'Pause'; clearInterval(window.__seqTimers[id]); window.__seqTimers[id] = setInterval(() => { if (!document.body.contains(root)) return clearInterval(window.__seqTimers[id]); if (document.body.classList.contains('editing')) return; if (i === T && hold++ < 3) return; hold = 0; set(i === T ? 0 : i + 1); }, 1200); };
+    const stop = () => { playing = false; setPlaying(false); clearInterval(window.__seqTimers[id]); };
+    const start = () => { if (i === T) { hold = 0; set(0); } playing = true; setPlaying(true); clearInterval(window.__seqTimers[id]); window.__seqTimers[id] = setInterval(() => { if (!document.body.contains(root)) return clearInterval(window.__seqTimers[id]); if (document.body.classList.contains('editing')) return; if (i === T && hold++ < 3) return; hold = 0; set(i === T ? 0 : i + 1); }, 1200); };
     play.addEventListener('click', () => playing ? stop() : start()); range.addEventListener('input', () => { stop(); set(+range.value); });
     set(reduced ? T : 0); if (!reduced) whenVisible(root, start);
   });
@@ -1735,7 +1775,7 @@ if (typeof module !== 'undefined') module.exports = Sim;
       for (let t = 0; t <= T; t++) drawMLP(S('g', { transform: `translate(${xOf(t)},${YR(n)})` }, g), toy, w, hh)(rounds[n][t]); return g;
     });
     for (let t = 0; t <= T; t++) S('text', { x: xOf(t) + w / 2, y: YR(lastRound) + hh + 30, 'text-anchor': 'middle', class: (t ? 'lab' : 'strong') + ' flab' }, svg).textContent = t ? `token ${t}` : 'start';
-    const play = H('button', { type: 'button', text: 'Play' }), range = H('input', { type: 'range', id: id + '-t', min: 0, max: T, step: 1, value: 0 }), out = H('output', { for: id + '-t' });
+    const { play, setPlaying } = playbackControl(root), range = H('input', { type: 'range', id: id + '-t', min: 0, max: T, step: 1, value: 0 }), out = H('output', { for: id + '-t' });
     root.append(H('div', { class: 'controls' }, [play, H('label', {}, ['step', range, out])]), H('div', { class: 'scrollx' }, [svg]));
     let i = 0, playing = false, hold = 0;
     const set = v => {
@@ -1744,8 +1784,8 @@ if (typeof module !== 'undefined') module.exports = Sim;
       stA.textContent = v < T ? (v ? `step ${v} of ${T}` : 'not started') : `✓ done after ${T} steps`; stA.classList.toggle('done', v >= T);
       stB.textContent = `round ${n} of ${lastRound} · ${toy.errorLabel(n)} relative error`; stB.classList.toggle('good', done);
     };
-    const stop = () => { playing = false; play.textContent = 'Play'; clearInterval(window.__seqTimers[id]); };
-    const start = () => { playing = true; play.textContent = 'Pause'; clearInterval(window.__seqTimers[id]); window.__seqTimers[id] = setInterval(() => { if (!document.body.contains(root)) return clearInterval(window.__seqTimers[id]); if (document.body.classList.contains('editing')) return; if (i === T && hold++ < 3) return; hold = 0; set(i === T ? 0 : i + 1); }, 1200); };
+    const stop = () => { playing = false; setPlaying(false); clearInterval(window.__seqTimers[id]); };
+    const start = () => { if (i === T) { hold = 0; set(0); } playing = true; setPlaying(true); clearInterval(window.__seqTimers[id]); window.__seqTimers[id] = setInterval(() => { if (!document.body.contains(root)) return clearInterval(window.__seqTimers[id]); if (document.body.classList.contains('editing')) return; if (i === T && hold++ < 3) return; hold = 0; set(i === T ? 0 : i + 1); }, 1200); };
     play.addEventListener('click', () => playing ? stop() : start()); range.addEventListener('input', () => { stop(); set(+range.value); });
     set(reduced ? T : 0); if (!reduced) whenVisible(root, start);
   });
@@ -1797,7 +1837,7 @@ if (typeof module !== 'undefined') module.exports = Sim;
         });
       }
       const ARROWS = deep ? [['u0'], ['u1'], ['u2'], ['d2'], ['d2'], ['d1'], []] : [['u0'], ['u2'], ['d2'], ['d2'], []];
-      const play = H('button', { type: 'button', text: 'Play' }), chips = steps.map((st, i) => { const b = H('button', { type: 'button', text: st.dataset.chip || String(i + 1), 'aria-pressed': 'false' }); b.addEventListener('click', () => { stop(); show(i); }); return b; });
+      const { play, setPlaying } = playbackControl(root), chips = steps.map((st, i) => { const b = H('button', { type: 'button', text: st.dataset.chip || String(i + 1), 'aria-pressed': 'false' }); b.addEventListener('click', () => { stop(); show(i); }); return b; });
       root.replaceChildren(svg); $('algo-chips').replaceChildren(play, ...chips);
       let cur = 0, playing = false;
       function show(i) {
@@ -1806,8 +1846,8 @@ if (typeof module !== 'undefined') module.exports = Sim;
         for (const k in rects) { const hit = pass === 'upd' ? k !== 'ro' : steps[i].dataset.block === k; rects[k].setAttribute('stroke', hit ? col : 'var(--axis)'); rects[k].setAttribute('stroke-width', hit ? 2.2 : 1.2); rects[k].setAttribute('fill', hit ? col : 'none'); rects[k].setAttribute('fill-opacity', hit ? 0.14 : 0); }
         for (const k in arrows) { const hit = (ARROWS[i] || []).includes(k); arrows[k].setAttribute('stroke', hit ? col : 'var(--axis)'); arrows[k].setAttribute('marker-end', `url(#al-${hit ? pass : 'off'})`); }
       }
-      function stop() { playing = false; play.textContent = 'Play'; clearInterval(window.__algoTimer); }
-      function start() { playing = true; play.textContent = 'Pause'; clearInterval(window.__algoTimer); window.__algoTimer = setInterval(() => { if (!document.body.contains(svg)) return clearInterval(window.__algoTimer); if (document.body.classList.contains('editing')) return; show((cur + 1) % steps.length); }, 8500); }
+      function stop() { playing = false; setPlaying(false); clearInterval(window.__algoTimer); }
+      function start() { playing = true; setPlaying(true); clearInterval(window.__algoTimer); window.__algoTimer = setInterval(() => { if (!document.body.contains(svg)) return clearInterval(window.__algoTimer); if (document.body.classList.contains('editing')) return; show((cur + 1) % steps.length); }, 8500); }
       play.addEventListener('click', () => playing ? stop() : start());
       show(0);
     }
@@ -1848,7 +1888,7 @@ if (typeof module !== 'undefined') module.exports = Sim;
     const errs = Array.from({ length: NR + 1 }, (_, n) => Sim.errors(refD, it.map(s => s[n].D)));
     const ymax = 1.08 * Math.max(...truth.map(Math.abs), ...guess.flat().map(Math.abs));
     let pos = 1, raf = null;
-    const play = H('button', { type: 'button', text: 'Play' }), range = H('input', { type: 'range', id: 'guess-round', min: 0, max: NR, step: 1, value: 1 }), out = H('output', { for: 'guess-round' }), cv = H('canvas'), read = H('div', { class: 'readout' });
+    const { play, setPlaying } = playbackControl(root, reduced), range = H('input', { type: 'range', id: 'guess-round', min: 0, max: NR, step: 1, value: 1 }), out = H('output', { for: 'guess-round' }), cv = H('canvas'), read = H('div', { class: 'readout' });
     root.append(H('div', { class: 'controls' }, [play, H('label', {}, ['round', range, out])]), cv, read);
     const text = () => { const n = Math.round(pos); out.textContent = n; read.replaceChildren('After ', H('b', { text: `${n} round${n === 1 ? '' : 's'}` }), ', the estimates are off by ', H('b', { text: pct(errs[n].total) }), ' relative to the sequential gradients.'); };
     const render = onCanvas(cv, w => Math.round(Math.min(400, Math.max(300, w * 0.56))), (ctx, w, h) => {
@@ -1880,8 +1920,8 @@ if (typeof module !== 'undefined') module.exports = Sim;
       line(cur, 1, 2);
     });
     const set = v => { pos = v; range.value = Math.round(v); text(); render(); };
-    const stop = () => { cancelAnimationFrame(raf); raf = null; play.textContent = 'Play'; };
-    const start = () => { if (reduced) { set(Math.round(pos) >= NR ? 0 : Math.round(pos) + 1); return; } let p0 = pos >= NR ? 0 : pos, tPrev = null; play.textContent = 'Pause'; const step = ts => { if (tPrev === null) tPrev = ts; p0 = Math.min(NR, p0 + (ts - tPrev) / 1100); tPrev = ts; set(p0); if (p0 < NR) raf = requestAnimationFrame(step); else stop(); }; set(p0); raf = requestAnimationFrame(step); };
+    const stop = () => { cancelAnimationFrame(raf); raf = null; setPlaying(false); };
+    const start = () => { if (reduced) { set(Math.round(pos) >= NR ? 0 : Math.round(pos) + 1); return; } let p0 = pos >= NR ? 0 : pos, tPrev = null; setPlaying(true); const step = ts => { if (tPrev === null) tPrev = ts; p0 = Math.min(NR, p0 + (ts - tPrev) / 1100); tPrev = ts; set(p0); if (p0 < NR) raf = requestAnimationFrame(step); else stop(); }; set(p0); raf = requestAnimationFrame(step); };
     play.addEventListener('click', () => raf ? stop() : start());
     range.addEventListener('input', () => { stop(); set(+range.value); });
     text();
