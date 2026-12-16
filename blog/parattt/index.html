@@ -364,6 +364,7 @@ main.article > * {
 }
 main.article > * + * { margin-top: 1.15rem; }
 main.article > figure.wide { max-width: 100%; }
+main.article > ol.refs { max-width: min(56rem, 100%); }
 
 /* headings */
 h2 {
@@ -572,9 +573,34 @@ tr.ours td { background: var(--accent-soft); }
 td.best { font-weight: 600; color: var(--ink); }
 tr.ours td:first-child { font-weight: 600; color: var(--ink); }
 .swatch { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.45rem; }
-.refs { font-size: 0.84rem; line-height: 1.5; padding-left: 1.8rem; color: var(--ink2); }
-.refs li + li { margin-top: 0.4rem; }
-.refs li:target { color: var(--ink); background: var(--wash); border-radius: 3px; }
+.refs { font-size: 0.79rem; line-height: 1.46; padding-left: 1.65rem; color: var(--ink2); }
+.refs li { break-inside: avoid; margin-bottom: 0.42rem; padding: 0.08rem 0.25rem; }
+.refs li + li { margin-top: 0; }
+.refs li:target { color: var(--ink); background: var(--accent-soft); border-radius: 4px; }
+@media (min-width: 52rem) {
+  .refs { column-count: 2; column-gap: 2.3rem; }
+}
+.cite-pop {
+  position: fixed;
+  z-index: 55;
+  max-width: min(26rem, calc(100vw - 24px));
+  background: var(--bg);
+  color: var(--ink2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.81rem;
+  line-height: 1.48;
+}
+.cite-pop .cite-num {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--link);
+  margin-right: 0.35rem;
+}
+.cite-pop a { color: var(--link); }
 @media (max-width: 30rem) { body { font-size: 0.98rem; } .controls input[type="range"] { width: 7rem; } }
 [hidden] { display: none !important; }
 .scrollx { overflow-x: auto; }
@@ -772,7 +798,7 @@ body.editing main [data-blk]:hover { outline: 1px dashed var(--s1); outline-offs
 
     <figure id="fig-versus" class="wide">
       <div id="viz-versus" class="viz"></div>
-      <figcaption data-blk="19"><span class="fignum">Fig. 1.</span> Sequential iteration against ParaTTT, on a small MLP memory simulated in your browser. Top: exact token-by-token online gradient descent takes eight sequential steps, each waiting on the last. Bottom: ParaTTT maintains a weight trajectory across all eight tokens in parallel and refines the entire trajectory on each round—here converging to the exact sequential trajectory in four iterations.</figcaption>
+      <figcaption data-blk="19"><span class="fignum">Fig. 1.</span> Sequential iteration against ParaTTT on a small MLP memory. Top: exact token-by-token online gradient descent takes eight sequential steps, each waiting on the last. Bottom: ParaTTT maintains a weight trajectory across all eight tokens in parallel and refines the entire trajectory on each round—here converging to the exact sequential trajectory in four iterations.</figcaption>
     </figure>
 
     <h2 id="background" data-toc="The Recurrent Tradeoff" data-blk="20">The limits of attention and existing recurrent memories</h2>
@@ -791,7 +817,7 @@ body.editing main [data-blk]:hover { outline: 1px dashed var(--s1); outline-offs
 
     <figure id="fig-linmem" class="wide">
       <div id="viz-linmem" class="viz"></div>
-      <figcaption data-blk="29"><span class="fignum">Fig. 2.</span> A linear memory unrolled over eight tokens. The state is a single matrix; each arrow is one online gradient step, <span role="math" aria-label="-\eta_t\nabla\ell_t"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">η</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∇</span><span class="mord"><span class="mord">ℓ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>, a rank-one write that updates every cell from one token to the next. Blue cells are positive and orange cells are negative. Simulated live in your browser.</figcaption>
+      <figcaption data-blk="29"><span class="fignum">Fig. 2.</span> A linear memory unrolled over eight tokens. The state is a single matrix; each arrow is one online gradient step, <span role="math" aria-label="-\eta_t\nabla\ell_t"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">η</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∇</span><span class="mord"><span class="mord">ℓ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>, a rank-one write that updates every cell from one token to the next. Blue cells are positive and orange cells are negative.</figcaption>
     </figure>
 
     <p data-blk="30">DeltaNet <span class="cite">[<a href="#ref-schlag2021linear">10</a>, <a href="#ref-yang2024parallelizing">15</a>]</span> is the canonical linear recurrent memory, and Gated DeltaNet, RWKV-7, and Kimi Linear all build directly on it <span class="cite">[<a href="#ref-yang2025gated">7</a>, <a href="#ref-peng2025rwkv7">16</a>, <a href="#ref-kimi2025linear">17</a>, <a href="#ref-hatamizadeh2026gdn2">18</a>, <a href="#ref-siems2025deltaproduct">19</a>]</span>. Its state is a matrix <span role="math" aria-label="\mS"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6861em;"></span><span class="mord mathbf">S</span></span></span></span></span> mapping keys to values: querying with <span role="math" aria-label="\vk_t"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbf">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> should retrieve <span role="math" aria-label="\vv_t"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5944em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbf" style="margin-right:0.01597em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.016em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>. Every token takes one step of <strong>online gradient descent</strong> on a per-token regression loss,</p>
@@ -815,7 +841,7 @@ c-10,0,-16.667,5,-20,15z M410 15 H367 v585 v0 v585 h43z"/></svg></span></span></
 
     <figure id="fig-mlpmem" class="wide">
       <div id="viz-mlpmem" class="viz"></div>
-      <figcaption data-blk="35"><span class="fignum">Fig. 3.</span> An MLP memory unrolled over eight tokens. The recurrent state is the neural network itself: blue edges are positive weights, orange edges are negative, and thickness reflects magnitude. Each arrow applies decay plus one gradient step <span role="math" aria-label="-\eta_t\nabla\ell_t"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">η</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∇</span><span class="mord"><span class="mord">ℓ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> across both layers. Nodes are colored by biases (and mean outgoing weight for inputs). Simulated live in your browser.</figcaption>
+      <figcaption data-blk="35"><span class="fignum">Fig. 3.</span> An MLP memory unrolled over eight tokens. The recurrent state is the neural network itself: blue edges are positive weights, orange edges are negative, and thickness reflects magnitude. Each arrow applies decay plus one gradient step <span role="math" aria-label="-\eta_t\nabla\ell_t"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">η</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∇</span><span class="mord"><span class="mord">ℓ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> across both layers. Nodes are colored by biases (and mean outgoing weight for inputs).</figcaption>
     </figure>
 
     <p data-blk="36">Test-time training (TTT) layers <span class="cite">[<a href="#ref-sun2024learning">22</a>]</span> lift this same online gradient descent paradigm from a linear matrix to a <strong>deep nonlinear memory</strong>—a small MLP whose weights are the recurrent state:</p>
@@ -960,7 +986,7 @@ c-10,0,-16.667,5,-20,15z M410 15 H367 v585 v0 v585 h43z"/></svg></span></span></
 
     <figure id="fig-guess" class="wide">
       <div id="viz-guess" class="viz"></div>
-      <figcaption data-blk="83"><span class="fignum">Fig. 7.</span> Hidden-gradient convergence on a random two-layer memory simulated in your browser. Top: exact token-by-token hidden gradients for the first 40 tokens (rings) vs. ParaTTT's current iterate (blue dots). Bottom: log-scale error across all 256 tokens, dropping uniformly at every position.</figcaption>
+      <figcaption data-blk="83"><span class="fignum">Fig. 7.</span> Hidden-gradient convergence on a random two-layer memory. Top: exact token-by-token hidden gradients for the first 40 tokens (rings) vs. ParaTTT's current iterate (blue dots). Bottom: log-scale error across all 256 tokens, dropping uniformly at every position.</figcaption>
     </figure>
 
     <p data-blk="84"><strong>Fast, length-independent convergence.</strong> Without damping, causality guarantees that round <span role="math" aria-label="n"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span> makes at least tokens <span role="math" aria-label="1\dots n"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span></span></span></span></span> exact—so <span role="math" aria-label="T"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span></span> rounds always recover exact sequential TTT. Much more importantly, we prove in the paper that under bounded keys, values, and sufficient decay, <strong>each round contracts the worst-case error across all tokens by a constant factor independent of sequence length <span role="math" aria-label="T"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span></span></strong>. In practice, two rounds already reduce the error by over an order of magnitude.</p>
@@ -1881,6 +1907,40 @@ if (typeof module !== 'undefined') module.exports = Sim;
       } catch (e) {}
     });
   }
+
+  // Distill-style citation hover popovers
+  const pop = document.createElement('div');
+  pop.className = 'cite-pop';
+  pop.hidden = true;
+  document.body.appendChild(pop);
+  let hideTimer = null;
+  const cancelHide = () => { if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; } };
+  const scheduleHide = () => { cancelHide(); hideTimer = setTimeout(() => { pop.hidden = true; }, 160); };
+  const showPop = (a) => {
+    const id = a.getAttribute('href').slice(1);
+    const li = document.getElementById(id);
+    if (!li) return;
+    cancelHide();
+    pop.innerHTML = '<span class="cite-num">[' + a.textContent + ']</span>' + li.innerHTML;
+    pop.hidden = false;
+    const r = a.getBoundingClientRect();
+    const pr = pop.getBoundingClientRect();
+    let left = r.left + r.width / 2 - pr.width / 2;
+    left = Math.max(12, Math.min(window.innerWidth - pr.width - 12, left));
+    let top = r.top - pr.height - 8;
+    if (top < 64) top = r.bottom + 8;
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  };
+  pop.addEventListener('mouseenter', cancelHide);
+  pop.addEventListener('mouseleave', scheduleHide);
+  for (const a of document.querySelectorAll('.cite a[href^="#ref-"]')) {
+    a.addEventListener('mouseenter', () => showPop(a));
+    a.addEventListener('mouseleave', scheduleHide);
+    a.addEventListener('focus', () => showPop(a));
+    a.addEventListener('blur', scheduleHide);
+  }
+  window.addEventListener('scroll', () => { pop.hidden = true; }, { passive: true });
 })();</script>
 </body>
 </html>
