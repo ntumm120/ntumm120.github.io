@@ -439,7 +439,6 @@ main.article > h3 { margin-top: 1.9rem; }
 .c-par { color: var(--par); font-weight: 600; font-style: normal; }
 .c-exp { color: var(--exp); font-weight: 600; font-style: normal; }
 
-.profile-note { font-size: 0.87rem; color: var(--ink2); }
 #deer, #rounds { scroll-margin-top: calc(var(--nav-h) + 1.2rem); }
 #fig-state .scrollx svg { min-width: 560px; }
 
@@ -1112,8 +1111,6 @@ c-10,0,-16.667,5,-20,15z M410 15 H367 v585 v0 v585 h43z"/></svg></span></span></
     <p data-blk="96">With two rounds, ParaTTT takes <strong>2.0 ms</strong> at 1.3% error. That’s about <strong>38× faster</strong> than block TTT-MLP at matched error (<span role="math" aria-label="b \approx 5"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span></span>). Against the default block size of 16, ParaTTT is 11.2× faster and reduces error from 3.1% to 1.3%.</p>
 
     <p>At 340M parameters, ParaTTT trains <strong>7.3× faster end to end</strong> than TTT-MLP and 1.6× faster than LaCT with local attention. Gated DeltaNet still trains about twice as fast as ParaTTT.</p>
-
-    <p class="profile-note"><strong>Profiling note.</strong> We updated the timings for this post. The earlier measurements in <a href="https://arxiv.org/abs/2610.38255v2">arXiv v2</a> gave 32× for the recurrence and 4.9× for full training.</p>
 
     <h2 id="decoding" data-toc="Exact Decoding" data-blk="97">Why decoding takes just one update</h2>
 
