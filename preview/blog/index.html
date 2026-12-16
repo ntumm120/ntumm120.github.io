@@ -6,7 +6,7 @@
   <meta name="author" content="Neehal Tumma">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Posts and research notes by Neehal Tumma.">
+  <meta name="description" content="Posts on my research and my general takes on test-time learning, continual learning, and efficient sequence modeling. Not every post has a paper behind it.">
   <link rel="canonical" href="https://ntumm120.github.io/blog/">
   <script>try{var t=localStorage.getItem('parattt-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,10 +32,17 @@
   <main class="wrap">
     <header class="page-header">
       <h1>Blog</h1>
-      <p>Posts and research notes.</p>
+      <p>Posts on my research and my general takes on test-time learning, continual learning, and efficient sequence modeling. Not every post has a paper behind it.</p>
+      <div class="blog-controls">
+        <label class="ext-toggle">
+          <input type="checkbox" id="hide-external-posts">
+          <span class="ext-switch" aria-hidden="true"></span>
+          <span>Hide external posts</span>
+        </label>
+      </div>
     </header>
 
-    <section class="blog-list" aria-label="Blog posts">
+    <section class="blog-list" id="blog-list" aria-label="Blog posts">
       <article class="blog-row">
         <div class="blog-row-date">Dec 2026</div>
         <div>
@@ -51,16 +58,51 @@
         </div>
       </article>
 
-      <article class="blog-row">
+      <article class="blog-row" data-external="true">
         <div class="blog-row-date">Oct 2026</div>
         <div>
-          <h2 class="blog-row-title"><a href="https://phnazari.github.io/blog/2026/lores/">Quantizing Recurrent Language Models Is Easier Than You Think &#8599;</a></h2>
+          <h2 class="blog-row-title">
+            <a href="https://phnazari.github.io/blog/2026/lores/">Quantizing Recurrent Language Models Is Easier Than You Think &#8599;</a>
+            <span class="badge-ext">external</span>
+          </h2>
           <p class="blog-row-coauthors">with Philipp Nazari, Daniela Rus, and T. Konstantin Rusch</p>
           <p class="blog-row-desc">Why decayed recurrent language models develop weaker residual outliers than softmax Transformers, and how LoReS combines scale grouping, decay-based mixed precision, and stochastic rounding for robust 8-bit state quantization and faster decoding in vLLM.</p>
           <div class="pub-links">
             <a class="pub-link primary" href="https://phnazari.github.io/blog/2026/lores/">Read post &#8599;</a>
             <a class="pub-link" href="https://arxiv.org/abs/2611.01864">Paper</a>
             <a class="pub-link" href="https://github.com/camail-official/LoReS">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-row" data-external="true">
+        <div class="blog-row-date">Dec 2025</div>
+        <div>
+          <h2 class="blog-row-title">
+            <a href="https://www.liquid.ai/blog/lfm2-advancing-open-science-in-ai">LFM2: Advancing Open Science in AI &#8599;</a>
+            <span class="badge-ext">external</span>
+          </h2>
+          <p class="blog-row-coauthors">Liquid AI Team</p>
+          <p class="blog-row-desc">Releasing the full technical report for LFM2, our second generation of compact hybrid foundation models (350M&ndash;8.3B parameters) designed via hardware-in-the-loop architecture search for fast on-device prefill and decoding.</p>
+          <div class="pub-links">
+            <a class="pub-link primary" href="https://www.liquid.ai/blog/lfm2-advancing-open-science-in-ai">Read post &#8599;</a>
+            <a class="pub-link" href="https://arxiv.org/pdf/2511.23404">Paper</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-row" data-external="true">
+        <div class="blog-row-date">Apr 2025</div>
+        <div>
+          <h2 class="blog-row-title">
+            <a href="https://www.liquid.ai/blog/how-effectively-does-a-model-use-its-memory">How Effectively Does a Model Use Its Memory &#8599;</a>
+            <span class="badge-ext">external</span>
+          </h2>
+          <p class="blog-row-coauthors">with Rom N. Parnichkun, Armin W. Thomas, Alessandro Moro, Qi An, Taiji Suzuki, Atsushi Yamashita, Michael Poli, and Stefano Massaroli</p>
+          <p class="blog-row-desc">Models with equal state or cache sizes can use their memory very differently. Effective State-Size (ESS) measures memory utilization across attention, convolutions, and recurrent architectures, informing distillation, initialization, and recall.</p>
+          <div class="pub-links">
+            <a class="pub-link primary" href="https://www.liquid.ai/blog/how-effectively-does-a-model-use-its-memory">Read post &#8599;</a>
+            <a class="pub-link" href="https://arxiv.org/pdf/2504.19561">Paper</a>
           </div>
         </div>
       </article>
@@ -94,6 +136,20 @@
       try { localStorage.setItem('parattt-theme', next); } catch (e) {}
       sync();
     });
+
+    const toggle = document.getElementById('hide-external-posts');
+    const list = document.getElementById('blog-list');
+    if (toggle && list) {
+      const apply = (hide) => {
+        list.classList.toggle('hide-external', hide);
+        toggle.checked = hide;
+      };
+      try { apply(localStorage.getItem('hide-external-posts') === '1'); } catch (e) {}
+      toggle.addEventListener('change', () => {
+        apply(toggle.checked);
+        try { localStorage.setItem('hide-external-posts', toggle.checked ? '1' : '0'); } catch (e) {}
+      });
+    }
   })();
   </script>
 </body>

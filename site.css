@@ -495,9 +495,82 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .page-header p {
   margin: 0.55rem 0 0;
-  max-width: 40rem;
+  max-width: 44rem;
   color: var(--ink2);
   font-size: 0.98rem;
+}
+.blog-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.15rem;
+}
+.ext-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  color: var(--ink2);
+  cursor: pointer;
+  user-select: none;
+}
+.ext-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.ext-switch {
+  position: relative;
+  width: 2.15rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  background: var(--grid);
+  border: 1px solid var(--border);
+  transition: background 0.16s ease, border-color 0.16s ease;
+  flex: none;
+}
+.ext-switch::after {
+  content: "";
+  position: absolute;
+  top: 1.5px;
+  left: 1.5px;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(17, 19, 24, 0.22);
+  transition: transform 0.16s ease;
+}
+.ext-toggle input:checked + .ext-switch {
+  background: var(--link);
+  border-color: var(--link);
+}
+.ext-toggle input:checked + .ext-switch::after {
+  transform: translateX(0.95rem);
+}
+.ext-toggle input:focus-visible + .ext-switch {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.blog-list.hide-external .blog-row[data-external="true"] {
+  display: none;
+}
+.badge-ext {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 0.45rem;
+  padding: 0.08rem 0.44rem;
+  border-radius: 4px;
+  background: var(--wash);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.4;
 }
 .blog-list {
   display: flex;
